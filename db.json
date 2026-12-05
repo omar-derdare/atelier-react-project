@@ -1,0 +1,7 @@
+{"users":[{"id":1,"email":"admin@atelier.ma","password":"admin123","role":"admin","nom":"Admin"},{"id":2,"email":"tech@atelier.ma","password":"tech123","role":"technicien","nom":"Technicien"}],
+"clients":[{"id":1,"nom":"Samira Alaoui","tel":"0612345678"},{"id":2,"nom":"Youssef Bennani","tel":"0623456789"},{"id":3,"nom":"Nadia Tazi","tel":"0634567890"}],
+"appareils":[{"id":1,"clientId":1,"libelle":"Laptop HP 250"},{"id":2,"clientId":2,"libelle":"iPhone 12"},{"id":3,"clientId":3,"libelle":"Lave-linge LG"}],
+"pieces":[{"id":1,"nom":"Écran 6.1\"","stock":4,"prix":900},{"id":2,"nom":"Batterie","stock":2,"prix":250},{"id":3,"nom":"SSD 256 Go","stock":0,"prix":400}],
+"interventions":[{"id":1,"appareilId":1,"clientId":1,"description":"Ne démarre plus","statut":"diagnostic","devisAccepte":false,"paye":false,"montantMO":150,"pieces":[{"pieceId":3,"qty":1}]},
+{"id":2,"appareilId":2,"clientId":2,"description":"Écran cassé","statut":"reparation","devisAccepte":true,"paye":false,"montantMO":100,"pieces":[{"pieceId":1,"qty":1}]},
+{"id":3,"appareilId":3,"clientId":3,"description":"Fuite d'eau","statut":"terminee","devisAccepte":true,"paye":true,"montantMO":200,"pieces":[]}]}
