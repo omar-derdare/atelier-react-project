@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
 import { logout } from '../store/authSlice'
 import useAuth from '../hooks/useAuth'
+import Credit from './Credit'
 import logo from '../assets/logo.svg'
 
 const NAV = [['/', '▦', 'Tableau de bord'], ['/interventions', '🛠', 'Interventions'], ['/clients', '👥', 'Clients'], ['/pieces', '⚙', 'Pièces'], ['/devis', '🧾', 'Devis', 'admin']]
@@ -42,6 +43,7 @@ export default function Layout() {
           <span className="avatar" title={user.nom}>{user.nom[0]}</span>
         </header>
         <main className={'fade-in ' + (pathname === '/' ? '' : 'glass p-3 p-md-4')}><Outlet /></main>
+        <Credit />
       </div>
     </div>)
 }
