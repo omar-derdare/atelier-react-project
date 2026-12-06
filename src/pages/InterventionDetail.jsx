@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import useAuth from '../hooks/useAuth'
 import useLoad from '../hooks/useLoad'
 import Async from '../components/Async'
 import { appareils, interventions, pieces } from '../store'
@@ -11,7 +12,7 @@ export default function InterventionDetail() {
   useLoad(interventions, pieces, appareils)
   const { id } = useParams(), d = useDispatch(), nav = useNavigate()
   const { status, error } = useSelector((s) => s.interventions)
-  const i = useSelector((s) => selectInterventionById(s, id)), pcs = useSelector((s) => s.pieces.items), user = useSelector(selectUser)
+  const i = useSelector((s) => selectInterventionById(s, id)), pcs = useSelector((s) => s.pieces.items), { isAdmin } = useAuth()
   const [msg, setMsg] = useState(null), [pid, setPid] = useState('')
   const save = (patch) => d(interventions.update({ ...i, ...patch }))
   const next = STATUTS[STATUTS.indexOf(i?.statut) + 1]
@@ -32,8 +33,8 @@ export default function InterventionDetail() {
     <div className="d-flex gap-2 flex-wrap mb-3">
       {next && <button className="btn btn-primary" onClick={advance}>Passer à « {next} »</button>}
       {!i.devisAccepte && <button className="btn btn-outline-primary" onClick={() => save({ devisAccepte: true })}>Accepter le devis</button>}
-      {user.role === 'admin' && !i.paye && <button className="btn btn-outline-success" onClick={() => save({ paye: true })}>Marquer payé</button>}
-      {user.role === 'admin' && <button className="btn btn-outline-danger" onClick={del}>Supprimer</button>}
+      {isAdmin && !i.paye && <button className="btn btn-outline-success" onClick={() => save({ paye: true })}>Marquer payé</button>}
+      {isAdmin && <button className="btn btn-outline-danger" onClick={del}>Supprimer</button>}
     </div>
     <div className="input-group" style={{ maxWidth: 420 }}>
       <select className="form-select" value={pid} onChange={(e) => setPid(e.target.value)}><option value="">Ajouter une pièce…</option>{pcs.map((p) => <option key={p.id} value={p.id}>{p.nom} (stock {p.stock})</option>)}</select>

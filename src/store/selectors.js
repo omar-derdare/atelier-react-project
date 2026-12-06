@@ -5,6 +5,7 @@ import { STATUTS, costOf } from '../rules'
 export const selectUser = (s) => s.auth.user
 export const selectInterventions = (s) => s.interventions.items
 export const selectPieces = (s) => s.pieces.items
+export const selectDevis = (s) => s.devis.items
 export const selectClients = (s) => s.clients.items
 export const selectAppareils = (s) => s.appareils.items
 export const selectInterventionById = (s, id) => s.interventions.items.find((i) => String(i.id) === String(id))
@@ -20,6 +21,10 @@ export const selectFiltered = createSelector(
         (!statut || i.statut === statut) && (!clientId || String(i.clientId) === clientId)
     })
   })
+
+// Dérivé mémorisé : recherche de pièces (aucune liste filtrée dans le store).
+export const selectPiecesSearch = createSelector([selectPieces, (_s, q) => q], (pp, q) =>
+  pp.filter((p) => p.nom.toLowerCase().includes((q || '').toLowerCase())))
 
 // Dérivé mémorisé : 4 indicateurs calculés du tableau de bord.
 export const selectStats = createSelector([selectInterventions, selectPieces], (ii, pp) => ({

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import useLoad from '../hooks/useLoad'
+import SearchBox from '../components/SearchBox'
 import useFilters from '../hooks/useFilters'
 import Async from '../components/Async'
 import { appareils, clients, interventions, pieces } from '../store'
@@ -24,7 +25,7 @@ export default function Interventions() {
   return (<>
     <h1 className="h3 mb-3">Interventions</h1>
     <div className="row g-2 mb-3">
-      <div className="col-md-4"><input className="form-control" placeholder="Recherche…" value={f.q} onChange={(e) => f.set('q', e.target.value)} /></div>
+      <div className="col-md-4"><SearchBox value={f.q} onChange={(v) => f.set('q', v)} /></div>
       <div className="col-md-4"><select className="form-select" value={f.statut} onChange={(e) => f.set('statut', e.target.value)}><option value="">Tous statuts</option>{STATUTS.map((s) => <option key={s}>{s}</option>)}</select></div>
       <div className="col-md-4"><select className="form-select" value={f.client} onChange={(e) => f.set('client', e.target.value)}><option value="">Tous clients</option>{cl.map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}</select></div>
     </div>
