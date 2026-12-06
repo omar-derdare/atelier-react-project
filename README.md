@@ -6,11 +6,11 @@ Application React de gestion d'un atelier : clients, appareils, interventions, p
 Prérequis : Node 18+ et npm.
 ```
 npm install
-npm run server   # API de données (json-server) sur http://localhost:3001
+npm run seed     # une fois : importe db.json dans MockAPI (ressource unique /atelier)
 npm run dev      # application sur http://localhost:5173
 npm test         # 9 tests
 ```
-Pour MockAPI : créer les ressources `users, clients, appareils, pieces, interventions`, importer `db.json`, puis définir `VITE_API_URL`.
+Pour MockAPI : créer les ressources `users, clients, appareils, pieces, interventions`, importer `db.json (source du seed)`, puis définir `VITE_API_URL`.
 Déploiement : Vercel/Netlify (`vercel.json` et `public/_redirects` assurent le F5 sur les routes internes).
 
 ## Comptes de test
@@ -24,7 +24,7 @@ Déploiement : Vercel/Netlify (`vercel.json` et `public/_redirects` assurent le 
 
 ## Non réalisées / bugs connus (à compléter honnêtement)
 - Pas de CRUD complet des pièces ni des appareils (lecture/création indirecte seulement).
-- Mots de passe en clair dans `db.json` et route protégée côté client uniquement : elle ne protège pas les données (l'API est ouverte). Une vraie API (Laravel + jetons) serait nécessaire.
+- Mots de passe en clair dans `db.json (source du seed)` et route protégée côté client uniquement : elle ne protège pas les données (l'API est ouverte). Une vraie API (Laravel + jetons) serait nécessaire.
 - Le stock est décrémenté avant l'enregistrement de la ligne : un échec réseau entre les deux laisse un état incohérent.
 - Pas de composant react-bootstrap ; Bootstrap par classes.
 
