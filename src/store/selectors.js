@@ -1,5 +1,5 @@
 import { createSelector } from '@reduxjs/toolkit'
-import { STATUTS, costOf } from '../rules'
+import { STATUTS, costOf, devisStatus } from '../rules'
 
 // Sélecteurs de base (hors composants)
 export const selectUser = (s) => s.auth.user
@@ -35,4 +35,9 @@ export const selectStats = createSelector([selectInterventions, selectPieces], (
   taux: ii.length ? Math.round((ii.filter((i) => ['terminee', 'livree'].includes(i.statut)).length / ii.length) * 100) : 0,
   parStatut: Object.fromEntries(STATUTS.map((st) => [st, ii.filter((i) => i.statut === st).length])),
   recentes: ii.slice(-4).reverse(),
+}))
+
+// Dérivé mémorisé : vue d'ensemble du tableau de bord (clients, appareils, devis en attente + indicateurs).
+export const selectOverview = createSelector([selectStats, selectClients, selectAppareils, selectDevis], (st, cl, ap, dv) => ({
+  ...st, clients: cl.length, appareils: ap.length, devisAttente: dv.filter((d) => devisStatus(d) === 'En attente').length,
 }))

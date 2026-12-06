@@ -23,15 +23,17 @@ export default function Layout() {
   const time = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
   const date = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
   return (
+    <div className="window">
+      <div className="titlebar" aria-hidden="true"><i style={{ background: '#ff5f57' }} /><i style={{ background: '#febc2e' }} /><i style={{ background: '#28c840' }} /><span className="ms-2">Atelier Pro — Gestion de réparation</span></div>
     <div className="shell">
       {open && <div className="overlay" onClick={() => setOpen(false)} aria-hidden="true" />}
       <aside id="menu" className={'drawer glass' + (open ? ' open' : '')} aria-label="Navigation principale">
-        <div className="d-flex align-items-center gap-2 mb-3"><img src={logo} width="38" alt="" /><b>Atelier Pro</b></div>
+        <div className="brand"><img src={logo} width="38" alt="" />Atelier Pro</div>
         <nav className="d-flex flex-column gap-1 flex-grow-1">
           {NAV.filter(([, , , role]) => !role || role === user.role).map(([to, ic, t]) =>
             <NavLink key={to} to={to} end={to === '/'} className="drawer-link" onClick={() => setOpen(false)}><span aria-hidden="true">{ic}</span>{t}</NavLink>)}
         </nav>
-        <div className="small opacity-75 mb-2">{user.nom} · {user.role}</div>
+        <div className="version glass-in small"><b>{user.nom}</b><br /><span className="opacity-75">{user.role} · v1.0</span></div>
         <button className="btn btn-outline-light btn-sm" onClick={() => { dispatch(logout()); nav('/login') }}>Déconnexion</button>
       </aside>
       <div className="flex-grow-1 p-3 p-lg-4 min-w-0">
@@ -45,5 +47,6 @@ export default function Layout() {
         <main className={'fade-in ' + (pathname === '/' ? '' : 'glass p-3 p-md-4')}><Outlet /></main>
         <Credit />
       </div>
+    </div>
     </div>)
 }

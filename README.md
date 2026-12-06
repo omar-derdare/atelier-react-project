@@ -32,7 +32,7 @@ Déploiement : Vercel/Netlify (`vercel.json` et `public/_redirects` assurent le 
 `src/store` slices (fabrique CRUD + auth) et sélecteurs · `src/rules.js` règles métier pures · `src/hooks` useLoad, useFilters · `src/pages` écrans · `src/components` Layout, Protected, Async · `src/__tests__` tests.
 
 ## Qui a fait quoi
-À remplir par votre binôme.
+Omar Derdare — Full-Stack Developer (conception, développement, déploiement). Ajoutez ici la contribution de votre binôme.
 
 ## Audit et état d'avancement (mise à jour)
 **Ajouté dans ce lot** : menu mobile en tiroir (hamburger, overlay, Échap, scroll bloqué, ARIA) · module **Devis** (création, acceptation/refus, expiration calculée, total calculé) · CRUD **pièces** (admin) · règles : stock insuffisant → devis refusé, pièce utilisée par une intervention active → suppression refusée, prix/stock négatifs refusés · routes protégées par rôle (`/devis` réservé admin) · hooks `useAuth` et `useDebounce` · 16 tests.
