@@ -16,7 +16,7 @@ const Panel = ({ icon, title, className = '', action, children }) => (
 function Gauge({ pct }) {
   return (<svg viewBox="0 0 200 150" className="gauge" role="img" aria-label={pct + '% de réparations terminées'}>
     <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stopColor="#22e58f" /><stop offset="1" stopColor="#8b6cff" /></linearGradient></defs>
-    <path d="M30 130 A80 80 0 1 1 170 130" pathLength="100" fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="12" strokeLinecap="round" />
+    <path d="M30 130 A80 80 0 1 1 170 130" pathLength="100" fill="none" strokeWidth="12" strokeLinecap="round" className="gauge-track" />
     <path d="M30 130 A80 80 0 1 1 170 130" pathLength="100" fill="none" stroke="url(#g)" strokeWidth="12" strokeLinecap="round" strokeDasharray={pct + ' 100'} className="gauge-arc" />
     <text x="100" y="92" textAnchor="middle" className="gauge-num">{pct}%</text>
     <text x="100" y="114" textAnchor="middle" className="gauge-sub">réparations terminées</text></svg>)
@@ -50,7 +50,8 @@ export default function Dashboard() {
         {k.recentes.length ? k.recentes.map((i) => <Link key={i.id} to={'/interventions/' + i.id} className="recent glass-in"><span>{label(i)} · {i.description}</span><span className="badge bg-primary">{i.statut}</span></Link>) : <div className="opacity-75">Aucune intervention.</div>}
       </Panel>
       <Panel icon="💳" title="Encaissement et stock" action={<div className="form-check form-switch m-0"><input className="form-check-input" type="checkbox" role="switch" id="sw" checked={showStock} onChange={() => setShowStock(!showStock)} aria-label="Afficher les alertes de stock" /></div>}>
-        <div className="ring"><b>{k.aEncaisser}</b><small>MAD à encaisser</small></div>
+        <div className="ring"><b>{k.aEncaisser}</b><small>MAD</small></div>
+        <div className="small text-center opacity-75 mb-2">À encaisser</div>
         {showStock && (low.length ? low.slice(0, 4).map((p) => <div key={p.id} className="d-flex justify-content-between small py-1"><span>⚠ {p.nom}</span><b className="text-warning">{p.stock}</b></div>) : <div className="small opacity-75 text-center">Stock suffisant ✔</div>)}
       </Panel>
       <Panel icon="⚡" title="Accès rapides" className="span2"><div className="quick">{links.map(([to, ic, t]) => <Link key={to} to={to} className="glass-in"><span aria-hidden="true">{ic}</span>{t}</Link>)}</div></Panel>
