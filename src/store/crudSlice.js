@@ -1,12 +1,12 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
-import { api } from '../api'
+import { api, listByType } from '../api'
 
 // Fabrique une slice CRUD + ses 4 thunks (pending / fulfilled / rejected gérés).
-export function makeCrud(name) {
-  const fetchAll = createAsyncThunk(name + '/fetchAll', () => api('/' + name))
-  const create = createAsyncThunk(name + '/create', (d) => api('/' + name, { method: 'POST', body: d }))
-  const update = createAsyncThunk(name + '/update', (d) => api('/' + name + '/' + d.id, { method: 'PUT', body: d }))
-  const remove = createAsyncThunk(name + '/remove', async (id) => { await api('/' + name + '/' + id, { method: 'DELETE' }); return id })
+export function makeCrud(name, type) {
+  const fetchAll = createAsyncThunk(name + '/fetchAll', () => listByType(type))
+  const create = createAsyncThunk(name + '/create', (d) => api('', { method: 'POST', body: { ...d, type } }))
+  const update = createAsyncThunk(name + '/update', (d) => api('/' + d.id, { method: 'PUT', body: { ...d, type } }))
+  const remove = createAsyncThunk(name + '/remove', async (id) => { await api('/' + id, { method: 'DELETE' }); return id })
   const slice = createSlice({
     name, initialState: { items: [], status: 'idle', error: null }, reducers: {},
     extraReducers: (b) => b

@@ -1,5 +1,5 @@
 import { createSelector } from '@reduxjs/toolkit'
-import { costOf } from '../rules'
+import { STATUTS, costOf } from '../rules'
 
 // Sélecteurs de base (hors composants)
 export const selectUser = (s) => s.auth.user
@@ -15,7 +15,7 @@ export const selectFiltered = createSelector(
   (items, apps, q, statut, clientId) => {
     const t = (q || '').toLowerCase()
     return items.filter((i) => {
-      const label = apps.find((a) => a.id === i.appareilId)?.libelle ?? ''
+      const label = apps.find((a) => String(a.id) === String(i.appareilId))?.libelle ?? ''
       return (!t || (i.description + ' ' + label).toLowerCase().includes(t)) &&
         (!statut || i.statut === statut) && (!clientId || String(i.clientId) === clientId)
     })
@@ -27,4 +27,7 @@ export const selectStats = createSelector([selectInterventions, selectPieces], (
   chiffreAffaires: ii.filter((i) => i.paye).reduce((t, i) => t + costOf(i, pp), 0),
   aEncaisser: ii.filter((i) => !i.paye && i.devisAccepte).reduce((t, i) => t + costOf(i, pp), 0),
   stockBas: pp.filter((p) => p.stock <= 2).length,
+  taux: ii.length ? Math.round((ii.filter((i) => ['terminee', 'livree'].includes(i.statut)).length / ii.length) * 100) : 0,
+  parStatut: Object.fromEntries(STATUTS.map((st) => [st, ii.filter((i) => i.statut === st).length])),
+  recentes: ii.slice(-4).reverse(),
 }))

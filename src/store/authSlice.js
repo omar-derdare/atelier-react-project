@@ -1,12 +1,12 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
-import { api } from '../api'
+import { listByType } from '../api'
 
 const saved = () => { try { return JSON.parse(sessionStorage.getItem('user')) } catch { return null } }
 
 export const login = createAsyncThunk('auth/login', async ({ email, password }) => {
-  const r = await api(`/users?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`)
-  if (!r.length) throw new Error('Identifiants incorrects')
-  const { password: _p, ...user } = r[0]
+  const found = (await listByType('user')).find((u) => u.email === email && u.password === password)
+  if (!found) throw new Error('Identifiants incorrects')
+  const { password: _p, ...user } = found
   sessionStorage.setItem('user', JSON.stringify(user))
   return user
 })

@@ -7,5 +7,5 @@ const state = { interventions: { items: [
 describe('sélecteurs', () => {
   it('filtre par recherche et statut combinés', () => expect(selectFiltered(state, 'écran', 'diagnostic', '')).toHaveLength(1))
   it('filtre par client', () => expect(selectFiltered(state, '', '', '2')[0].id).toBe(2))
-  it('calcule les indicateurs', () => expect(selectStats(state)).toEqual({ enCours: 1, chiffreAffaires: 100, aEncaisser: 50, stockBas: 1 }))
+  it('calcule les indicateurs', () => expect(selectStats(state)).toMatchObject({ enCours: 1, chiffreAffaires: 100, aEncaisser: 50, stockBas: 1, taux: 50 }))
 })

@@ -17,8 +17,8 @@ export default function Interventions() {
   const [form, setForm] = useState({ clientId: '', libelle: '', description: '', montantMO: 100 })
   const add = async () => {
     if (!form.clientId || !form.libelle) return
-    const a = await d(appareils.create({ clientId: +form.clientId, libelle: form.libelle })).unwrap()
-    await d(interventions.create({ appareilId: a.id, clientId: +form.clientId, description: form.description, statut: 'diagnostic', devisAccepte: false, paye: false, montantMO: +form.montantMO, pieces: [] }))
+    const a = await d(appareils.create({ clientId: form.clientId, libelle: form.libelle })).unwrap()
+    await d(interventions.create({ appareilId: a.id, clientId: form.clientId, description: form.description, statut: 'diagnostic', devisAccepte: false, paye: false, montantMO: +form.montantMO, pieces: [] }))
     setForm({ clientId: '', libelle: '', description: '', montantMO: 100 })
   }
   return (<>

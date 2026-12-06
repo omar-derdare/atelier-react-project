@@ -8,7 +8,7 @@ export default function Login() {
   const [f, setF] = useState({ email: '', password: '' })
   if (user) return <Navigate to="/" replace />
   return (
-    <div className="container fade-in" style={{ maxWidth: 380, marginTop: 80 }}>
+    <div className="glass p-4 fade-in mx-auto" style={{ maxWidth: 380, marginTop: 100 }}>
       <h1 className="h3 mb-3">Connexion</h1>
       <input className="form-control mb-2" placeholder="E-mail" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
       <input className="form-control mb-2" type="password" placeholder="Mot de passe" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} />
